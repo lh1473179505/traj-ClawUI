@@ -80,6 +80,12 @@ describe('removePathValue', () => {
       expect(result.items).toEqual(['a', 'c'])
    })
 
+   it('splices array element by string index', () => {
+      const obj = { items: ['a', 'b', 'c'] }
+      const result = removePathValue(obj, ['items', '1'])
+      expect(result.items).toEqual(['a', 'c'])
+   })
+
    it('returns clone unchanged when intermediate path does not exist', () => {
       const obj = { a: 1 }
       const result = removePathValue(obj, ['nonexistent', 'deep'])
