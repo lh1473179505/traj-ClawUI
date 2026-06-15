@@ -50,6 +50,16 @@ describe('formatRelativeTime', () => {
       expect(formatRelativeTime(now - 72 * 3600_000)).toBe('3d 前')
    })
 
+   it('returns "刚刚" for 30 seconds in the past', () => {
+      const now = Date.now()
+      expect(formatRelativeTime(now - 30_000)).toBe('刚刚')
+   })
+
+   it('returns seconds format for 30 seconds in the future', () => {
+      const now = Date.now()
+      expect(formatRelativeTime(now + 30_000)).toBe('30s 后')
+   })
+
    it('returns "后" suffix for future timestamps', () => {
       const now = Date.now()
       expect(formatRelativeTime(now + 5 * 60_000)).toBe('5m 后')

@@ -10,7 +10,10 @@ export function formatRelativeTime(timestampMs: number | null | undefined): stri
    const suffix = diffMs >= 0 ? '前' : '后'
 
    const seconds = Math.floor(absDiff / 1000)
-   if (seconds < 60) return '刚刚'
+   if (seconds < 60) {
+      if (diffMs >= 0) return '刚刚'
+      return `${seconds}s 后`
+   }
 
    const minutes = Math.floor(seconds / 60)
    if (minutes < 60) return `${minutes}m ${suffix}`
