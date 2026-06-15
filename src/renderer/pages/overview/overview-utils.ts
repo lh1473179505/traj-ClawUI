@@ -46,8 +46,14 @@ export function formatTokens(n?: number | null): string {
 /** 去除 ANSI 转义码 */
 export function stripAnsi(text: string): string {
    return text
-      .replace(/\x1b\]8;;.*?\x1b\\|\x1b\]8;;\x1b\\/g, '')
-      .replace(/\x1b\[[0-9;]*m/g, '')
+      // OSC sequences: ESC ] ... (terminated by ST or BEL)
+      .replace(/\x1b\].*?(?:\x1b\\|\x07)/g, '')
+      // CSI sequences: ESC [ <params> <intermediate> <final>
+      .replace(/\x1b\[[0-9;?]*[ -/]*[@-~]/g, '')
+      // Character set designation: ESC ( X, ESC ) X, ESC * X, ESC + X, ESC # X
+      .replace(/\x1b[#()*+]./g, '')
+      // Single-character ESC sequences (Fe/Fp): ESC E, ESC D, ESC M, ESC 7, etc.
+      .replace(/\x1b[\x20-\x7e]/g, '')
 }
 
 /** 将 payload 序列化为预览字符串，截断到 maxLen */
