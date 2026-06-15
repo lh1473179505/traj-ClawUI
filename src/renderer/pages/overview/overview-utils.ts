@@ -43,11 +43,19 @@ export function formatTokens(n?: number | null): string {
    return String(n)
 }
 
-/** 去除 ANSI 转义码 */
+/** 去除 ANSI 转义码（OSC 超链接、CSI 序列、字符集指定、单字符 ESC 控制码） */
 export function stripAnsi(text: string): string {
    return text
+      // OSC 8 超链接: ESC ] 8 ; ; ... ST  或  ESC ] 8 ; ; ESC \
       .replace(/\x1b\]8;;.*?\x1b\\|\x1b\]8;;\x1b\\/g, '')
-      .replace(/\x1b\[[0-9;]*m/g, '')
+      // 其它 OSC 序列: ESC ] ... ST (BEL 或 ESC \)
+      .replace(/\x1b\][^\x07\x1b]*(?:\x07|\x1b\\)/g, '')
+      // CSI 序列: ESC [ 参数... 终止字节（含 ? / > 等私有前缀）
+      .replace(/\x1b\[[0-9;?]*[ -/]*[A-Za-z@]/g, '')
+      // 字符集指定: ESC ( X / ESC ) X / ESC * X / ESC + X
+      .replace(/\x1b[()*+][A-Z0-9]/g, '')
+      // 单字符 ESC 控制码: ESC E (NEL) / ESC D (IND) / ESC M (RI) 等
+      .replace(/\x1b[A-Za-z]/g, '')
 }
 
 /** 将 payload 序列化为预览字符串，截断到 maxLen */
