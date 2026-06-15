@@ -129,7 +129,7 @@ export function extractToolCalls(
       if (!isToolResultBlock(block)) continue
       const callId = getToolResultCallId(block)
       if (callId) {
-         resultMap.set(callId, {
+         resultMap.set(callId.toLowerCase(), {
             content: block.content,
             text: getToolResultText(block),
          })
@@ -148,7 +148,7 @@ export function extractToolCalls(
 
       const name = typeof block.name === 'string' ? block.name : 'tool'
       const args = getToolArgs(block)
-      const matched = resultMap.get(id)
+      const matched = resultMap.get(id.toLowerCase())
 
       items.push({
          id,
