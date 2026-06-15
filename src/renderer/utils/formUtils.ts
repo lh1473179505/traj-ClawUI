@@ -60,8 +60,13 @@ export function removePathValue(
       current = parent[keyStr]
    }
    const lastKey = path[path.length - 1]
-   if (Array.isArray(current) && typeof lastKey === 'number') {
-      current.splice(lastKey, 1)
+   if (Array.isArray(current)) {
+      const idx = typeof lastKey === 'number' ? lastKey : Number(lastKey)
+      if (Number.isInteger(idx) && idx >= 0 && idx < current.length) {
+         current.splice(idx, 1)
+      } else {
+         delete (current as Record<string, unknown>)[String(lastKey)]
+      }
    } else if (current && typeof current === 'object') {
       delete (current as Record<string, unknown>)[String(lastKey)]
    }

@@ -91,4 +91,10 @@ describe('removePathValue', () => {
       const result = removePathValue(obj, ['a', 'b'])
       expect(result.a).toEqual({ c: 2 })
    })
+
+   it('splices array element when index is passed as string', () => {
+      const obj = { items: ['a', 'b', 'c'] }
+      const result = removePathValue(obj, ['items', '1'])
+      expect(result.items).toEqual(['a', 'c'])
+   })
 })
