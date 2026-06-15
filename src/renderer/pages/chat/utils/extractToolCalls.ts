@@ -14,22 +14,17 @@ export function formatToolResultContent(content: unknown): string {
       for (const item of content) {
          if (typeof item === 'object' && item !== null) {
             const block = item as Record<string, unknown>
+            const blockType = typeof block.type === 'string' ? block.type.trim().toLowerCase() : ''
             // 兼容 { type: 'text', text: '...' } 格式
             if (
-               'type' in block &&
-               typeof block.type === 'string' &&
-               block.type.toLowerCase() === 'text' &&
+               blockType === 'text' &&
                'text' in block &&
                typeof block.text === 'string'
             ) {
                texts.push(block.text)
             }
             // 兼容 { type: 'image', mimeType: '...', bytes: ... } 格式
-            else if (
-               'type' in block &&
-               typeof block.type === 'string' &&
-               block.type.toLowerCase() === 'image'
-            ) {
+            else if (blockType === 'image') {
                const mime = (block.mimeType as string) ?? 'image'
                const size = typeof block.bytes === 'number' ? ` ${Math.round(block.bytes / 1024)}kb` : ''
                const omitted = block.omitted ? ' (omitted)' : ''

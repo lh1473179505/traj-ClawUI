@@ -34,6 +34,19 @@ describe('formatToolResultContent', () => {
       )
    })
 
+   it('handles text blocks with carriage-return or whitespace in type', () => {
+      const blocks = [
+         { type: 'text\r', text: 'line CR' },
+         { type: ' TEXT ', text: 'line padded' },
+      ]
+      expect(formatToolResultContent(blocks)).toBe('line CR\nline padded')
+   })
+
+   it('handles image blocks with carriage-return or whitespace in type', () => {
+      const blocks = [{ type: 'image\r', mimeType: 'image/png', bytes: 512 }]
+      expect(formatToolResultContent(blocks)).toBe('[image/png 1kb]')
+   })
+
    it('handles mixed text and image blocks', () => {
       const blocks = [
          { type: 'text', text: 'Result:' },
