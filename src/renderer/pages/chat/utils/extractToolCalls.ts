@@ -18,7 +18,7 @@ export function formatToolResultContent(content: unknown): string {
             if (
                'type' in block &&
                typeof block.type === 'string' &&
-               block.type.toLowerCase() === 'text' &&
+               block.type.trim().toLowerCase() === 'text' &&
                'text' in block &&
                typeof block.text === 'string'
             ) {
@@ -28,7 +28,7 @@ export function formatToolResultContent(content: unknown): string {
             else if (
                'type' in block &&
                typeof block.type === 'string' &&
-               block.type.toLowerCase() === 'image'
+               block.type.trim().toLowerCase() === 'image'
             ) {
                const mime = (block.mimeType as string) ?? 'image'
                const size = typeof block.bytes === 'number' ? ` ${Math.round(block.bytes / 1024)}kb` : ''

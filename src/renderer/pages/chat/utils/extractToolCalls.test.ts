@@ -34,6 +34,16 @@ describe('formatToolResultContent', () => {
       )
    })
 
+   it('handles text block type with trailing \\r (Windows pipe)', () => {
+      const blocks = [{ type: 'text\r', text: 'piped content' }]
+      expect(formatToolResultContent(blocks)).toBe('piped content')
+   })
+
+   it('handles text block type with surrounding whitespace', () => {
+      const blocks = [{ type: ' TEXT ', text: 'uppercased content' }]
+      expect(formatToolResultContent(blocks)).toBe('uppercased content')
+   })
+
    it('handles mixed text and image blocks', () => {
       const blocks = [
          { type: 'text', text: 'Result:' },
