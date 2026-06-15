@@ -125,4 +125,27 @@ describe('extractToolCalls', () => {
       expect(result).toHaveLength(1)
       expect(result[0].name).toBe('myTool')
    })
+
+   it('matches tool_use and tool_result with case-insensitive id', () => {
+      const blocks = [
+         { type: 'tool_use', id: 'Call-Abc', name: 'search', input: { q: 'test' } },
+         { type: 'tool_result', tool_use_id: 'call-abc', content: 'result' },
+      ]
+      const result = extractToolCalls(blocks)
+      expect(result).toHaveLength(1)
+      expect(result[0].id).toBe('Call-Abc')
+      expect(result[0].status).toBe('completed')
+      expect(result[0].resultText).toBe('result')
+   })
+
+   it('matches tool_use and tool_result with exact same id', () => {
+      const blocks = [
+         { type: 'tool_use', id: 'call-xyz', name: 'read', input: {} },
+         { type: 'tool_result', tool_use_id: 'call-xyz', content: 'data' },
+      ]
+      const result = extractToolCalls(blocks)
+      expect(result).toHaveLength(1)
+      expect(result[0].id).toBe('call-xyz')
+      expect(result[0].status).toBe('completed')
+   })
 })
